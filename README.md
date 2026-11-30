@@ -9,7 +9,7 @@ Primer núcleo de CAD-INTELLIGENCE: CAD-IR (representación intermedia) + compil
 - Comprueba que las entidades generadas están en las capas declaradas.
 - Produce un informe JSON.
 
-**Importante:** esta versión no modifica DWG ni controla todavía ZWCAD. Genera un DXF neutral que después abriremos en ZWCAD 2026. El adaptador directo ZWCAD será la siguiente etapa.
+**Importante:** esta versión no modifica DWG ni controla todavía ZWCAD. Genera un DXF neutral que después abriremos en ZWCAD 2026. El adaptador directo ZWCAD será una siguiente etapa.
 
 ## Requisitos
 - Windows 11
@@ -46,7 +46,7 @@ Abre `output\parcela_demo.dxf` en ZWCAD 2026 y comprueba:
 - Capa `REFERENCIAS`
 - Círculo de radio 2
 
-El ejemplo utiliza metros como unidad de dibujo. En CAD, las coordenadas se almacenan numéricamente; la variable de unidades del DXF indica cómo interpretarlas.
+El ejemplo utiliza metros como unidad de dibujo.
 
 ## Ejecutar pruebas
 ```powershell
@@ -55,17 +55,21 @@ pytest -q
 
 ## Estructura
 ```text
-cad_intelligence/
-  __init__.py
-  models.py       # Contrato CAD-IR y validación
-  compiler.py     # Traduce CAD-IR a DXF
-  auditor.py      # Comprueba el resultado
-  cli.py          # Interfaz de línea de comandos
-examples/
-  parcela_demo.json
-tests/
-  test_compiler.py
-output/
+CAD-INTELLIGENCE-Prototype-0.1/
+  README.md
+  requirements.txt
+  .gitignore
+  cad_intelligence/
+    __init__.py
+    models.py
+    compiler.py
+    auditor.py
+    cli.py
+  examples/
+    parcela_demo.json
+  tests/
+    test_compiler.py
+  output/
 ```
 
 ## Diseño

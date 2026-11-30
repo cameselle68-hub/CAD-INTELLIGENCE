@@ -7,7 +7,6 @@ def audit_dxf(path: str | Path) -> dict:
     path = Path(path)
     doc = ezdxf.readfile(path)
     msp = doc.modelspace()
-
     layers = {layer.dxf.name for layer in doc.layers}
     entity_counts = {}
     missing_layer_refs = []

@@ -8,9 +8,7 @@ from .auditor import audit_dxf
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="CAD-INTELLIGENCE 0.1 — CAD-IR a DXF"
-    )
+    parser = argparse.ArgumentParser(description="CAD-INTELLIGENCE 0.1 — CAD-IR a DXF")
     parser.add_argument("project", help="Archivo de proyecto CAD-IR JSON")
     parser.add_argument("--out", default="output/generated.dxf")
     args = parser.parse_args()
@@ -24,7 +22,6 @@ def main():
 
     result = compile_project(project, args.out)
     audit = audit_dxf(args.out)
-
     report_path = Path(args.out).with_suffix(".audit.json")
     report_path.write_text(
         json.dumps({"compile": result, "audit": audit}, indent=2, ensure_ascii=False),

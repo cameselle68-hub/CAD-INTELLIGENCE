@@ -1,3 +1,1 @@
-ezdxf>=1.4,<2
-pydantic>=2.7,<3
-pytest>=8,<9
+ezdxf>=1.4,<2\npydantic>=2.7,<3\npytest>=8,<9\n
